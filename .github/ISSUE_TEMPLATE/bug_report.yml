@@ -1,0 +1,50 @@
+name: Bug report
+description: It paused when it should not, or did not pause when it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not paste personal paths. Device names can be replaced: set logDeviceNames to false in settings.json. For security problems, use private vulnerability reporting."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Output device
+      options: [Bluetooth headphones or speaker, USB headset or DAC, 3.5 mm jack, HDMI or DisplayPort, Wi-Fi or network audio, Other]
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Media app (and browser, if a website)
+      placeholder: Spotify 1.2.x, YouTube in Edge 1xx
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines around the event
+      description: Tray menu → Open log. Paste a few lines before and after.
+      render: text
+  - type: textarea
+    id: sessions
+    attributes:
+      label: Output of "PauseOnDisconnect.exe --list-sessions" while the app plays
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build (winver)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pause on Disconnect version
+    validations:
+      required: true

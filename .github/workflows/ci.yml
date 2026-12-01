@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+# Read-only token. Pull requests from forks run without secrets; pull_request_target is not used.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, test and package
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain present (csc from .NET Framework, WinRT metadata)
+        run: |
+          Test-Path "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          Get-ChildItem "$env:WINDIR\System32\WinMetadata" -Filter 'Windows.*.winmd' | Select-Object -ExpandProperty Name
+      - name: Build, unit tests, smoke test and package
+        run: ./scripts/Build-Release.ps1
+      - name: Install into a temporary folder and uninstall
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'pod-install'
+          ./scripts/install.ps1 -InstallDirectory $dir -NoAutoStart -NoDesktopShortcut -NoStart
+          $reported = & "$dir/PauseOnDisconnect.exe" --version | Out-String
+          if ($reported.Trim() -ne (Get-Content VERSION).Trim()) { throw "Installed program reports '$reported'" }
+          ./scripts/uninstall.ps1 -InstallDirectory $dir
+          if (Test-Path $dir) { throw 'Uninstall left the install folder behind' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: |
+            out/PauseOnDisconnect-*.zip
+            out/SHA256SUMS.txt
+          if-no-files-found: error
+
+  hygiene:
+    name: Secrets and publishable content
+    runs-on: windows-2025
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: gitleaks over the full history (pinned version, hash verified)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $zip = Join-Path $env:RUNNER_TEMP 'gitleaks.zip'
+          Invoke-WebRequest 'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip' -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash
+          if ($hash -ne 'D29144DEFF3A68AA93CED33DDDF84B7FDC26070ADD4AA0F4513094C8332AFC4E') { throw "gitleaks hash mismatch: $hash" }
+          Expand-Archive $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'gitleaks')
+          & (Join-Path $env:RUNNER_TEMP 'gitleaks\gitleaks.exe') git --redact --no-banner --exit-code 1 .
+          if ($LASTEXITCODE -ne 0) { throw 'gitleaks found a secret' }
+      - name: Personal data and commit identities
+        run: ./scripts/Test-Publishable.ps1
