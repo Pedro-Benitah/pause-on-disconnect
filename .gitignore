@@ -1,0 +1,9 @@
+# build output
+out/
+*.exe
+*.pdb
+
+# local data that must never be published
+*.log
+*.log.1
+settings.json

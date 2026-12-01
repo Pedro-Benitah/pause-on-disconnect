@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Windows PowerShell 5.1 expects CRLF.
+*.ps1  text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+
+*.ico binary
+*.png binary
+*.zip binary
+*.exe binary
