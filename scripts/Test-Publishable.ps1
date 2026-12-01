@@ -18,7 +18,8 @@ if ($LASTEXITCODE -ne 0) { throw 'git ls-files failed' }
 $binary = '\.(ico|png|jpg|gif|exe|dll|zip)$'
 $profilePath = '(?i)\b[a-z]:\\+users\\+(?!public\b)[^\\\s"''`<>]+'
 $email = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
-$allowedEmail = '@users\.noreply\.github\.com$'
+# GitHub noreply addresses only (noreply@github.com authors web-UI merges)
+$allowedEmail = '(@users\.noreply\.github\.com|^noreply@github\.com)$'
 
 foreach ($file in $files) {
     if ($file -match '\.(log|tmp)$' -or $file -match '(^|/)settings\.json$') {
@@ -38,7 +39,7 @@ foreach ($file in $files) {
 
 $identities = git log --format='%ae%n%ce' | Sort-Object -Unique
 foreach ($identity in $identities) {
-    if ($identity -and $identity -notmatch $allowedEmail -and $identity -ne 'noreply@github.com') {
+    if ($identity -and $identity -notmatch $allowedEmail) {
         $problems.Add("commit identity '$identity' is not a GitHub noreply address")
     }
 }
