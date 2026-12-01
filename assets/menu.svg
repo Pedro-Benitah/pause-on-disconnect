@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-label="Pause on Disconnect tray menu and the notification shown after a pause">
+  <title>Pause on Disconnect: tray menu and notification</title>
+  <rect width="760" height="330" rx="12" fill="#1b1f24"/>
+
+  <!-- tray menu -->
+  <g transform="translate(28 22)">
+    <rect width="300" height="286" rx="8" fill="#2b2f36" stroke="#3d434c"/>
+    <text x="16" y="28" font-size="13" fill="#8b949e">Output in use: Headphones (Bluetooth)</text>
+    <line x1="10" y1="42" x2="290" y2="42" stroke="#3d434c"/>
+    <text x="16" y="66" font-size="13" fill="#e6edf3"><tspan fill="#3fb950">✓</tspan>  Pause on disconnect</text>
+    <text x="16" y="92" font-size="13" fill="#e6edf3"><tspan fill="#2b2f36">✓</tspan>  Resume if reconnected within 15 s</text>
+    <text x="16" y="118" font-size="13" fill="#e6edf3"><tspan fill="#3fb950">✓</tspan>  Notify when pausing</text>
+    <text x="16" y="144" font-size="13" fill="#e6edf3"><tspan fill="#3fb950">✓</tspan>  Start with Windows</text>
+    <line x1="10" y1="158" x2="290" y2="158" stroke="#3d434c"/>
+    <text x="34" y="182" font-size="13" fill="#e6edf3">Pause media now</text>
+    <text x="34" y="206" font-size="13" fill="#e6edf3">Open settings</text>
+    <text x="34" y="230" font-size="13" fill="#e6edf3">Open log</text>
+    <text x="34" y="254" font-size="13" fill="#e6edf3">About</text>
+    <line x1="10" y1="264" x2="290" y2="264" stroke="#3d434c"/>
+    <text x="34" y="282" font-size="13" fill="#e6edf3">Exit</text>
+  </g>
+
+  <!-- notification -->
+  <g transform="translate(372 40)">
+    <rect width="360" height="96" rx="8" fill="#2b2f36" stroke="#3d434c"/>
+    <rect x="16" y="18" width="32" height="32" rx="7" fill="#0e7c66"/>
+    <path d="M24 39 v-6 a8 8 0 0 1 16 0 v6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="21.6" y="33.5" width="5.2" height="9" fill="#fff"/>
+    <rect x="37.2" y="33.5" width="5.2" height="9" fill="#fff"/>
+    <text x="62" y="32" font-size="12" fill="#8b949e">Pause on Disconnect</text>
+    <text x="62" y="54" font-size="14" font-weight="600" fill="#e6edf3">Media paused</text>
+    <text x="62" y="76" font-size="13" fill="#c9d1d9">Headphones (Bluetooth) was disconnected.</text>
+  </g>
+
+  <!-- what happened -->
+  <g transform="translate(372 166)" font-size="13" fill="#c9d1d9">
+    <text x="0" y="0" font-weight="600" fill="#e6edf3">Log</text>
+    <text x="0" y="24" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5">device not present: Headphones (Bluetooth)</text>
+    <text x="0" y="42" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5">  -&gt; Pause: output in use was disconnected</text>
+    <text x="0" y="60" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5">  paused Spotify.exe: ok</text>
+    <text x="0" y="78" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5">  paused Chrome: ok</text>
+    <text x="0" y="96" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5">  kept MSTeams_8wekyb3d8bbwe!MSTeams (ignored app)</text>
+    <text x="0" y="128" font-size="11" fill="#8b949e">Illustration with the program's real menu and log text.</text>
+  </g>
+</svg>
