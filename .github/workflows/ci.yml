@@ -62,7 +62,11 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $ProgressPreference = 'SilentlyContinue'
           $zip = Join-Path $env:RUNNER_TEMP 'gitleaks.zip'
-          Invoke-WebRequest 'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip' -OutFile $zip
+          $url = 'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip'
+          for ($attempt = 1; ; $attempt++) {
+            try { Invoke-WebRequest $url -OutFile $zip -UseBasicParsing; break }
+            catch { if ($attempt -ge 3) { throw }; Write-Host "download failed ($($_.Exception.Message)), retrying"; Start-Sleep -Seconds (10 * $attempt) }
+          }
           $hash = (Get-FileHash $zip -Algorithm SHA256).Hash
           if ($hash -ne 'D29144DEFF3A68AA93CED33DDDF84B7FDC26070ADD4AA0F4513094C8332AFC4E') { throw "gitleaks hash mismatch: $hash" }
           Expand-Archive $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'gitleaks')
